@@ -1,8 +1,17 @@
 # Harness Panel — Open Portable AI Workstation Kit (`v2.6.0`)
 
+[![CI & Zero-PII Gate](https://github.com/vlastelinn-bit/harness-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/vlastelinn-bit/harness-panel/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/vlastelinn-bit/harness-panel?color=2ea043&label=release)](https://github.com/vlastelinn-bit/harness-panel/releases)
+[![Python 3.12+ | Zero Deps](https://img.shields.io/badge/python-3.12%2B%20%7C%200%20deps-3776AB)](bootstrap.py)
+[![Loopback Only](https://img.shields.io/badge/network-127.0.0.1%20loopback%20only-success)](SECURITY_AND_TRUST.md)
+[![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux%20%7C%20macOS-informational)](LINUX_BOOTSTRAP_AGENT.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Язык / Language:** [English (`README.md`)](README.md) | **Русский**
 
 Открытый, полностью очищенный от личных данных (Zero-PII) **локальный центр управления (`http://127.0.0.1:47821`) и комплект плагинов экономии токенов** для рабочей станции с ИИ-агентами.
+
+![Harness Panel — Оболочка Proxmox VE (локальная панель 127.0.0.1)](docs/assets/hero-proxmox.png)
 
 - **Чистый Python 3.12+ stdlib + vanilla HTML/CSS/JS** для панели управления и хуков — ноль `npm`, ноль лишних `pip`-зависимостей, ноль бинарников и внешних CDN.
 - **1 ядро → 3 визуальные оболочки × 4 цветовые темы × 3 языка интерфейса (`RU` / `EN` / `ZH`):** переключение на лету между **Proxmox VE**, **MikroTik WebFig** и **Linux Cockpit**.

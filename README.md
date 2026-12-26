@@ -1,12 +1,32 @@
 # Harness Panel — Open Portable AI Workstation Kit (`v2.6.0`)
 
+[![CI & Zero-PII Gate](https://github.com/vlastelinn-bit/harness-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/vlastelinn-bit/harness-panel/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/vlastelinn-bit/harness-panel?color=2ea043&label=release)](https://github.com/vlastelinn-bit/harness-panel/releases)
+[![Python 3.12+ | Zero Deps](https://img.shields.io/badge/python-3.12%2B%20%7C%200%20deps-3776AB)](bootstrap.py)
+[![Loopback Only](https://img.shields.io/badge/network-127.0.0.1%20loopback%20only-success)](SECURITY_AND_TRUST.md)
+[![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux%20%7C%20macOS-informational)](LINUX_BOOTSTRAP_AGENT.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Language:** **English** | [Русский (`README.ru.md`)](README.ru.md)
 
-An open-source, zero-telemetry, PII-free **local control center (`http://127.0.0.1:47821`) and token-economy plugin suite** for AI coding workstations.
+Stop burning expensive frontier LLM quotas on trivial questions, noisy logs, and unreviewed plans. **Harness Panel** is an open-source, zero-telemetry **local control center (`http://127.0.0.1:47821`) and token-economy plugin kit** for AI coding workstations.
 
-- **Pure Python 3.12+ standard library + vanilla HTML/CSS/JS** for the Control Panel and hook engines — zero `npm`, zero `pip` bloat, zero compiled binaries, zero external CDNs.
-- **1 Core → 3 UI Shells × 4 Color Themes × 3 UI Languages (`EN` / `RU` / `ZH`):** switch live between **Proxmox VE**, **MikroTik WebFig**, and **Linux Cockpit** layouts.
-- **Open & Harness-Adaptable:** adapted out-of-the-box for **Antigravity on Windows**, cross-OS ready for **Linux & macOS** (`bootstrap.py` + [`LINUX_BOOTSTRAP_AGENT.md`](LINUX_BOOTSTRAP_AGENT.md)), and cleanly structured so anyone can customize or fork it for **Claude Code, Cursor, VS Code + GitHub Copilot, Windsurf, Codex**, or their own AI agent harness and publish their port.
+![Harness Panel — Proxmox VE Shell (127.0.0.1 Loopback Dashboard)](docs/assets/hero-proxmox.png)
+
+- **100% Pure Python 3.12+ stdlib + vanilla HTML/CSS/JS** for the Control Panel, installer, and hook engines — **zero `npm` packages**, **zero `pip` bloat**, **zero compiled binaries**, **zero external CDNs**.
+- **1 Core → 3 Live UI Shells × 4 Color Themes × 3 UI Languages (`EN` / `RU` / `ZH`):** switch instantly between **Proxmox VE** (shown above), **MikroTik WebFig**, and **Linux Cockpit** layouts.
+- **Open & Harness-Adaptable:** natively wired for **Antigravity on Windows**, cross-OS ready for **Linux & macOS** (`bootstrap.py` + [`LINUX_BOOTSTRAP_AGENT.md`](LINUX_BOOTSTRAP_AGENT.md)), and structured around standard MCP/Markdown contracts so anyone can adapt or fork it for **Claude Code, Cursor, VS Code + GitHub Copilot, Windsurf, Codex**, or custom harnesses.
+
+---
+
+## Why Developers Trust This Kit (10-Second Audit)
+
+| Guarantee | How It Is Enforced |
+| --- | --- |
+| **Strict Loopback (`127.0.0.1`)** | Never binds `0.0.0.0`; protected by `Host`, `Origin`/`Referer`, `Sec-Fetch-Site`, `Content-Type: application/json`, and `CSP` guards ([`SECURITY.md`](SECURITY.md)). |
+| **Zero Supply-Chain Bloat** | Core dashboard & hooks import **only Python 3.12 standard library** modules — nothing third-party runs silently on boot. |
+| **Zero Unsafe Primitives** | Automated CI on **Ubuntu & Windows** verifies `0` occurrences of `eval` / `exec` / `pickle` dynamic execution across all modules (`58/58` unit tests). |
+| **SSD TBW Friendly** | Zero `.pid`, `.lock`, or cache writes on boot; SQLite databases open in read-only `mode=ro`; settings save atomically only on user click. |
 
 ---
 

@@ -300,6 +300,18 @@
       const no = t("no_missing");
       return `Groq=${post.groq_key_set ? ok : no} · OpenRouter=${post.openrouter_key_set ? ok : no}`;
     }
+    if (c.id === "self_hosted" && post.self_hosted) {
+      const sh = post.self_hosted;
+      const lang = (st && st.prefs && st.prefs.language) || "ru";
+      const total = typeof sh.total_listeners === "number" ? sh.total_listeners : 0;
+      const port = sh.current_port || 47821;
+      const ver = sh.current_version || "2.6.0";
+      const others = Array.isArray(sh.other_antigravity_panels) ? sh.other_antigravity_panels : [];
+      if (!others.length && !sh.port_conflict) {
+        if (lang === "en") return `127.0.0.1:${port} active (v${ver}) · ${total} local · no conflicts`;
+        if (lang === "zh") return `127.0.0.1:${port} 运行中 (v${ver}) · 本地 ${total} · 无冲突`;
+      }
+    }
     return c.detail || "";
   }
 

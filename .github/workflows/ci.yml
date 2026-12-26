@@ -1,0 +1,49 @@
+name: CI & Zero-PII Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python 3.12 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (stdlib only — zero pip installs)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify zero-write environment & dry-run installer
+        run: |
+          python bootstrap.py --check --json
+          python bootstrap.py --preset full --dry-run --json
+
+      - name: Run Bootstrap & Repo-Wide Zero-PII Compliance Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run Control Panel v2.6 Tests (CSRF, Loopback, i18n EN/RU/ZH)
+        run: python -m unittest discover -s panel_v2/tests -v
+
+      - name: Run Smart Router & Safety Gate Tests
+        run: python -m unittest discover -s plugins/smart-router/tests -v
+
+      - name: Run Model Escalation Advisor Tests
+        run: python -m unittest discover -s plugins/model-escalation-advisor/tests -v
+
+      - name: Run Multi-PC Plugin Sync Audit Tests
+        run: python -m unittest discover -s plugins/plugin-sync-audit/tests -v

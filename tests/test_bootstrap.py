@@ -155,6 +155,12 @@ class BootstrapInstallerTests(unittest.TestCase):
                 continue
             if not path.is_file():
                 continue
+            if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico"}:
+                raw_ascii = path.read_bytes().decode("latin-1")
+                m = path_only_pattern.search(raw_ascii)
+                if m:
+                    hits.append(f"{rel.as_posix()}: {m.group(0)}")
+                continue
             txt = path.read_text(encoding="utf-8", errors="replace")
             if rel.as_posix() in ("SECURITY_AND_TRUST.md", "panel_v2/tests/test_control_panel_v26.py", "tests/test_bootstrap.py"):
                 m = path_only_pattern.search(txt)
@@ -196,6 +202,10 @@ class BootstrapInstallerTests(unittest.TestCase):
         self.assertTrue((KIT_ROOT / "README.ru.md").is_file(), "Russian user README.ru.md must exist")
         self.assertTrue((KIT_ROOT / "LICENSE").is_file(), "Open-source MIT LICENSE must exist")
         self.assertTrue((KIT_ROOT / ".gitignore").is_file(), "Root .gitignore must exist")
+        self.assertTrue((KIT_ROOT / "SECURITY.md").is_file(), "GitHub SECURITY.md must exist")
+        self.assertTrue((KIT_ROOT / "CONTRIBUTING.md").is_file(), "GitHub CONTRIBUTING.md must exist")
+        self.assertTrue((KIT_ROOT / ".github" / "workflows" / "ci.yml").is_file(), "GitHub Actions CI workflow must exist")
+        self.assertTrue((KIT_ROOT / "docs" / "assets" / "hero-proxmox.png").is_file(), "Hero Proxmox screenshot must exist")
 
 
 if __name__ == "__main__":
