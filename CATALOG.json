@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "kit_name": "Antigravity Control Panel — Open Portable Kit",
+  "kit_version": "2.6.0",
+  "bundled_plugins": [
+    {
+      "id": "control-panel",
+      "name": "Antigravity Control Panel v2",
+      "source_dir": "panel_v2",
+      "category": "core-ui",
+      "presets": ["minimal", "economy", "full"],
+      "requires": ["python>=3.12"],
+      "summary": "Zero-dependency local loopback admin panel (http://127.0.0.1:47821) with 3 shells (Proxmox VE, MikroTik WebFig, Linux Cockpit), 4 themes, EN/RU/ZH UI, and live plugin controls."
+    },
+    {
+      "id": "smart-router",
+      "name": "Smart Model Router & Safety Gate",
+      "source_dir": "plugins/smart-router",
+      "category": "token-economy-and-safety",
+      "presets": ["economy", "full"],
+      "requires": ["python>=3.12"],
+      "summary": "Pre-Flight complexity triage (TRIVIAL/STANDARD/DEEP/CRITICAL), 0-token tier+profile chat badge, overkill lock preventing heavy models from burning quota on trivial prompts, 4 plugin profiles, and a deterministic PreToolUse Safety Gate."
+    },
+    {
+      "id": "model-escalation-advisor",
+      "name": "Model Escalation Advisor",
+      "source_dir": "plugins/model-escalation-advisor",
+      "category": "token-economy-and-quality",
+      "presets": ["economy", "full"],
+      "requires": ["python>=3.12"],
+      "summary": "0-token complexity heuristic plus timeout-bounded SHA-256 cached sub-LLM analyzer (Local LLM / Groq / OpenRouter) that recommends switching to a stronger model on hard engineering tasks."
+    },
+    {
+      "id": "second-opinion",
+      "name": "Second Opinion — Independent AI Critic",
+      "source_dir": "plugins/second-opinion",
+      "category": "code-review-and-failover",
+      "presets": ["full"],
+      "requires": ["python>=3.11", "uv (or python venv with mcp)"],
+      "summary": "Independent AI reviewer MCP server (ask_critic) over free Groq, OpenRouter, and optional local OpenAI-compatible LLM (127.0.0.1:8080) with automatic HTTP 429 rate-limit failover."
+    },
+    {
+      "id": "context-memory",
+      "name": "Local Context Memory (SQLite + FTS5)",
+      "source_dir": "plugins/context-memory",
+      "category": "long-term-memory",
+      "presets": ["full"],
+      "requires": ["python>=3.11", "uv (or python venv with mcp)"],
+      "summary": "Fast local SQLite + FTS5 MCP server (~/.gemini/memory/context.db) storing compact architecture facts, environment notes, and user preferences across sessions at zero token/cloud cost."
+    },
+    {
+      "id": "plugin-sync-audit",
+      "name": "Plugin Sync & Manifest Audit",
+      "source_dir": "plugins/plugin-sync-audit",
+      "category": "multi-pc-sync",
+      "presets": ["full"],
+      "requires": ["python>=3.12", "git"],
+      "summary": "Non-destructive multi-PC synchronization audit for plugins, skills, and hooks via canonical plugins_manifest.json (SHA-256 + version guard) and compact device-journal hashtags."
+    }
+  ],
+  "recommended_third_party": [
+    {
+      "id": "context-mode",
+      "name": "Context Mode (Output Compressor & FTS5 Sandbox)",
+      "category": "token-economy",
+      "smart_router_profiles": ["economy", "standard", "ui", "marathon"],
+      "summary": "Compresses heavy CLI, test, build, and log outputs by ~97-99% using a local execution sandbox and SQLite FTS5 search index so noisy logs never flood your LLM context window.",
+      "requires": ["node>=18", "npx"],
+      "license": "MIT",
+      "homepage": "https://github.com/mksglu/context-mode",
+      "install_win": "npx -y context-mode --help",
+      "install_linux": "npx -y context-mode --help",
+      "mcp_snippet": {
+        "command": "npx",
+        "args": ["-y", "context-mode"]
+      }
+    },
+    {
+      "id": "markitdown",
+      "name": "Microsoft MarkItDown MCP",
+      "category": "document-conversion",
+      "smart_router_profiles": ["standard", "marathon"],
+      "summary": "Converts binary and office files (PDF, DOCX, XLSX, PPTX, HTML, ZIP, audio) into clean structured Markdown on demand via convert_to_markdown.",
+      "requires": ["python>=3.11", "uv"],
+      "license": "MIT",
+      "homepage": "https://github.com/microsoft/markitdown",
+      "install_win": "uvx markitdown-mcp --help",
+      "install_linux": "uvx markitdown-mcp --help",
+      "mcp_snippet": {
+        "command": "uvx",
+        "args": ["markitdown-mcp"]
+      }
+    },
+    {
+      "id": "superpowers",
+      "name": "Superpowers Engineering Workflows",
+      "category": "engineering-discipline",
+      "smart_router_profiles": ["standard", "marathon"],
+      "summary": "Battle-tested agent skills for structured brainstorming, implementation planning, strict TDD (RED-GREEN-REFACTOR), systematic debugging, and verification before completion.",
+      "requires": ["git"],
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers",
+      "install_win": "git clone https://github.com/obra/superpowers.git",
+      "install_linux": "git clone https://github.com/obra/superpowers.git"
+    },
+    {
+      "id": "chrome-devtools",
+      "name": "Chrome DevTools MCP",
+      "category": "web-and-ui-debugging",
+      "smart_router_profiles": ["ui", "marathon"],
+      "summary": "Connects your AI agent to live Chrome DevTools for DOM/CSS inspection, network/cookie debugging, accessibility (a11y) audits, memory leak heap snapshots, and LCP performance tracing.",
+      "requires": ["node>=20", "chrome"],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "install_win": "npx -y chrome-devtools-mcp@latest --help",
+      "install_linux": "npx -y chrome-devtools-mcp@latest --help",
+      "mcp_snippet": {
+        "command": "npx",
+        "args": ["-y", "chrome-devtools-mcp@latest"]
+      }
+    },
+    {
+      "id": "context7",
+      "name": "Context7 Live Library Docs MCP",
+      "category": "documentation",
+      "smart_router_profiles": ["standard", "ui", "marathon"],
+      "summary": "Fetches up-to-date, version-accurate official documentation and code snippets for external frameworks (React, Next.js, FastAPI, Prisma, Tailwind, etc.) directly into context.",
+      "requires": ["node>=18", "npx"],
+      "license": "MIT",
+      "homepage": "https://github.com/upstash/context7",
+      "install_win": "npx -y @upstash/context7-mcp --help",
+      "install_linux": "npx -y @upstash/context7-mcp --help",
+      "mcp_snippet": {
+        "command": "npx",
+        "args": ["-y", "@upstash/context7-mcp"]
+      }
+    },
+    {
+      "id": "graphify",
+      "name": "Graphify Code Knowledge Graph",
+      "category": "code-intelligence",
+      "smart_router_profiles": ["marathon"],
+      "summary": "Builds a local AST + semantic knowledge graph of large repositories to trace callers, callees, module boundaries, test coverage links, and change blast radius.",
+      "requires": ["python>=3.11", "uv"],
+      "license": "MIT",
+      "homepage": "https://github.com/safishamsi/graphify",
+      "install_win": "uvx graphify --help",
+      "install_linux": "uvx graphify --help"
+    },
+    {
+      "id": "cli-anything",
+      "name": "CLI-Anything (Agent-Native CLI Builder)",
+      "category": "automation",
+      "smart_router_profiles": ["marathon"],
+      "summary": "Methodology and toolkit for wrapping GUI software and complex local workflows into clean, deterministic, JSON-emitting CLIs that AI agents can operate reliably.",
+      "requires": ["python>=3.11", "git"],
+      "license": "MIT",
+      "homepage": "https://github.com/HKUDS/CLI-Anything",
+      "install_win": "git clone https://github.com/HKUDS/CLI-Anything.git",
+      "install_linux": "git clone https://github.com/HKUDS/CLI-Anything.git"
+    },
+    {
+      "id": "windows-desktop",
+      "name": "Windows Desktop MCP (Windows Only)",
+      "category": "desktop-automation",
+      "smart_router_profiles": ["ui", "marathon"],
+      "summary": "Native Windows UI Automation MCP server for inspecting desktop windows/controls, taking screenshots, and automating mouse/keyboard workflows on Windows 10/11.",
+      "requires": ["windows", "python>=3.11", "uv"],
+      "license": "MIT",
+      "homepage": "https://github.com/CursorTouch/Windows-MCP",
+      "install_win": "uvx windows-mcp --help",
+      "install_linux": "Not applicable (Windows UI Automation only)"
+    }
+  ]
+}

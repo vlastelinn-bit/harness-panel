@@ -1,0 +1,25 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.venv-mcp/
+.pytest_cache/
+.mypy_cache/
+
+# Never commit local secrets, keys, databases, or device journals
+secrets/
+*secret*
+*keys*.json
+second_opinion_keys.json
+*.key
+*.pem
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+journal-*.txt
+
+# OS clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+{
+  "name": "model-escalation-advisor",
+  "displayName": "Model Escalation Advisor",
+  "version": "1.1.0",
+  "description": "Detects complex engineering tasks sent to lightweight models: runs a fast 0-token heuristic first, consults a cached local/Groq/OpenRouter sub-LLM with strict timeout when borderline, and proposes switching to a stronger model.",
+  "suggestedPrompts": [
+    "Check Model Escalation Advisor status and cache",
+    "Toggle sub-LLM analysis in Model Escalation Advisor",
+    "Clear the Model Escalation Advisor hash cache"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "servers": {
+    "second-opinion-mcp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "${workspaceFolder}/plugins/second-opinion/server.py"
+      ]
+    },
+    "context-memory-mcp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "${workspaceFolder}/plugins/context-memory/server.py"
+      ]
+    }
+  }
+}

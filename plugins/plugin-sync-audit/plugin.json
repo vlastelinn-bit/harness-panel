@@ -1,0 +1,11 @@
+{
+  "name": "plugin-sync-audit",
+  "displayName": "Plugin Sync & Manifest Audit",
+  "version": "1.1.0",
+  "description": "Token-efficient multi-PC synchronization audit for plugins, skills, and hooks via canonical plugins_manifest.json (SHA-256 + version guard) and compact device-journal hashtags.",
+  "suggestedPrompts": [
+    "Check plugin, skill, and hook synchronization against sync-repo (plugin-sync-audit)",
+    "Show plugins_manifest.json diff and device journal hashtags",
+    "Rebuild canonical plugins_manifest.json for multi-PC sync"
+  ]
+}

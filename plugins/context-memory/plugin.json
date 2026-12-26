@@ -1,0 +1,11 @@
+{
+  "name": "context-memory",
+  "displayName": "Local Context Memory (SQLite)",
+  "version": "1.0.0",
+  "description": "Fast, zero-cost local SQLite + FTS5 long-term memory for storing compact project decisions, environment notes, and user preferences across sessions with minimal token usage.",
+  "suggestedPrompts": [
+    "Show my saved long-term context memory stats",
+    "Save our current project architecture summary to long-term memory",
+    "Search my saved memory for environment setup and preferences"
+  ]
+}

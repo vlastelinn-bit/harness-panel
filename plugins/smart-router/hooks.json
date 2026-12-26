@@ -1,0 +1,25 @@
+{
+  "smart-router-triage": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python scripts/triage_hook.py",
+        "timeout": 5
+      }
+    ]
+  },
+  "smart-router-safety-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/safety_gate_hook.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "control-panel-autostart": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python scripts/ensure_running.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

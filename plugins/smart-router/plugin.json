@@ -1,0 +1,11 @@
+{
+  "name": "smart-router",
+  "displayName": "Smart Model Router & Safety Gate",
+  "version": "2.1.0",
+  "description": "Pre-Flight complexity & risk triage (TRIVIAL / STANDARD / DEEP / CRITICAL) with compact tier+profile chat badge, optional free Groq/OpenRouter classifier, overkill lock against heavy models on simple tasks, plugin profiles, and a deterministic PreToolUse Safety Gate.",
+  "suggestedPrompts": [
+    "Check Smart Router status (auto-routing and safety gate)",
+    "Turn off Smart Router auto-routing",
+    "Turn on Smart Router auto-routing"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "second-opinion",
+  "displayName": "Second Opinion — AI Critic (Groq + OpenRouter + Local LLM)",
+  "version": "1.1.0",
+  "description": "Independent second-opinion AI reviewer via free Groq, OpenRouter, and optional local OpenAI-compatible LLM endpoints with automatic HTTP 429 rate-limit failover. Keys stay strictly local (~/.gemini/secrets).",
+  "suggestedPrompts": [
+    "Check status of my Groq and OpenRouter critic providers",
+    "Ask the independent AI critic to review my current plan for edge cases",
+    "Get a second opinion on this bug from Groq or OpenRouter"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "model-escalation-check": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python scripts/escalation_hook.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

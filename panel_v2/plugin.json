@@ -1,0 +1,11 @@
+{
+  "name": "control-panel",
+  "displayName": "Antigravity Control Panel",
+  "version": "2.6.0",
+  "description": "Local web admin panel (http://127.0.0.1:47821) that auto-starts in the background to manage Smart Router, Model Escalation Advisor, Second Opinion AI Critic, Local LLM fallback, Multi-PC Plugin Sync Audit, Safety Gate, SQLite memory, and backups.",
+  "suggestedPrompts": [
+    "Open the local Antigravity Control Panel URL (http://127.0.0.1:47821)",
+    "Check the status of the background Control Panel on 127.0.0.1:47821",
+    "Run a POST health check on the local Control Panel"
+  ]
+}

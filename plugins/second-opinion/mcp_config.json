@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "second-opinion-mcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "server.py"
+      ]
+    }
+  }
+}

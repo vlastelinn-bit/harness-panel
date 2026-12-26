@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "context-memory-mcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "server.py"
+      ]
+    }
+  }
+}
