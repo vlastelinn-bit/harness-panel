@@ -2,6 +2,7 @@
 
 [![CI & Zero-PII Gate](https://github.com/vlastelinn-bit/harness-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/vlastelinn-bit/harness-panel/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/vlastelinn-bit/harness-panel?color=2ea043&label=release)](https://github.com/vlastelinn-bit/harness-panel/releases)
+[![Glama MCP Server](https://glama.ai/mcp/servers/vlastelinn-bit/harness-panel/badges/score.svg)](https://glama.ai/mcp/servers/vlastelinn-bit/harness-panel)
 [![Python 3.12+ | Zero Deps](https://img.shields.io/badge/python-3.12%2B%20%7C%200%20deps-3776AB)](bootstrap.py)
 [![Loopback Only](https://img.shields.io/badge/network-127.0.0.1%20loopback%20only-success)](SECURITY_AND_TRUST.md)
 [![OS](https://img.shields.io/badge/OS-Windows%20%7C%20Linux%20%7C%20macOS-informational)](LINUX_BOOTSTRAP_AGENT.md)
@@ -110,6 +111,15 @@ All 6 modules below are developed in-house, scrubbed of any personal paths/PII, 
 ## Optional Third-Party Ecosystem (`CATALOG.md`)
 
 Third-party community MCP servers and skill packs (`context-mode` for 97–99% CLI output compression, `markitdown`, `superpowers`, `chrome-devtools`, `context7`, `graphify`, `cli-anything`, `windows-desktop`) are cataloged in [`CATALOG.md`](CATALOG.md) and [`CATALOG.json`](CATALOG.json). Nothing third-party is downloaded silently — your AI agent explains what each tool does and asks your confirmation first.
+
+---
+
+## Browse & Test on Glama MCP Directory
+
+You can explore Harness Panel's bundled MCP servers (`second-opinion-mcp` and `context-memory-mcp`) in the [Glama MCP Servers Directory](https://glama.ai/mcp/servers/vlastelinn-bit/harness-panel) ([all MCP servers](https://glama.ai/mcp/servers)):
+
+- Browse exposed MCP tools (`ask_critic`, `critic_status`, `critic_test`, `memory_list`, `memory_search`, `memory_get`, `memory_save`, `memory_delete`, `memory_stats`) and inspect the repository's quality & security score.
+- Test and inspect MCP tool schemas online using the [Glama MCP Inspector](https://glama.ai/mcp/inspector) before installing locally.
 
 ---
 
